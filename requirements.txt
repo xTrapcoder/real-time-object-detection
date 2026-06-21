@@ -1,0 +1,25 @@
+# Core detection model + inference engine.
+# 8.3+ is the line that introduced YOLO11 ("yolo11n.pt" etc.) as first-class
+# models; pinning a floor (not an exact version) keeps the project working
+# with Ultralytics' frequent patch releases without locking out bugfixes.
+ultralytics>=8.3.0
+
+# OpenCV, headless build. We use the "headless" variant (no GUI bindings
+# bundled) for app.py/Hugging Face Spaces, since a server container has no
+# display and the GUI libs (gtk, etc.) just add bloat and can fail to
+# install. webcam_app.py's cv2.imshow() window still works fine with the
+# headless package when you're running it locally with a real display —
+# "headless" refers to the build not depending on system GUI libraries at
+# *install* time, not to a runtime restriction.
+opencv-python-headless>=4.9.0
+
+# Web demo UI framework, and what Hugging Face Spaces' "Gradio SDK" expects.
+gradio>=5.0.0
+
+# Roboflow's annotation/detection-utilities library — used here for
+# Detections.from_ultralytics() plus BoxAnnotator/LabelAnnotator.
+supervision>=0.24.0
+
+# Pulled in transitively by ultralytics/opencv, but pinned explicitly
+# because our own code (detector/core.py) imports numpy directly.
+numpy>=1.26.0

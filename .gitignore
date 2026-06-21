@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+*.egg-info/
+# Downloaded YOLO weights — auto-downloaded on first run, don't commit
+*.pt
+*.onnx
+# Ultralytics run outputs
+runs/
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
+# Runtime video output from the Gradio pipeline
+*.mp4
+!assets/*.mp4
+# Project archive
+*.zip
